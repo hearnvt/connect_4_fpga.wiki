@@ -19,10 +19,10 @@ This module is used to get the X and Y positions needed to make up the grid that
 ### Piece Positioning Module (piece_pos.v):
 This module implements another finite state machine
 
-Screen Clearing Module (clear.v):
+### Screen Clearing Module (clear.v):
 This module is simply used to clear the screen and make it black while the reset switch is low. It does this by setting every pixel in one row to be black, then proceeds to the next row and does the same, making it's way all the way down the screen.
 
-Seven Segment Display Module (seven_segment.v):
+### Seven Segment Display Module (seven_segment.v):
 This module, while mostly used for testing purposes, allows us to display numbers to the seven segment displays on the FGPA board. It was used to display the column and row that the user was about to place their piece into.
 
 
