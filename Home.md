@@ -39,6 +39,7 @@ switches and buttons used:
 ![IMG_0126](https://user-images.githubusercontent.com/120222157/206828821-dc137e40-96da-4089-92fc-01c8b5a87f36.JPG)
 Start-up screen (once reset switch has been set to on)
 ![IMG_0127](https://user-images.githubusercontent.com/120222157/206828823-69d2b928-15c7-4e1a-a4aa-1a671dd8de55.JPG)
+All columns filled with pieces (next two images)
 ![IMG_0128](https://user-images.githubusercontent.com/120222157/206828824-3eba3abc-49d8-4efa-b641-feec87c7dae9.JPG)
 ![IMG_0129](https://user-images.githubusercontent.com/120222157/206828825-dd7cd78c-0dfd-44ec-8f6e-ce46d3c55adb.JPG)
 
