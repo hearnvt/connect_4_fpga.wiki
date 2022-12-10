@@ -1,6 +1,6 @@
 # connect_four_fpga
 ## High-level Description
-
+This is a classic connect four game with six rows and seven columns. the user uses the buttons on the FPGA to hover over and select which column they want to drop their piece in.
 ## Background Information
 
 ## Description of Design
@@ -17,13 +17,13 @@ This module is where all of the previous logic modules are instantiated and used
 * down: assigned to another button, used to select the column
 
 ### VGA Modules (vga_adapter.v, vga_address_translator.v, vga_controller.v, vga_pll.v):
-These modules were obtained from "Chris", and are used to control the VGA output of the FPGA and allows it to post to a connected monitor. They reduce the resolution of the monitors from 640x480 to 320x240 or 160x120 based on designers choice by making each pixel a block of either 2x2 pixels or 4x4 pixels accordingly (referred to as points from here-on)
+These modules were obtained from our classmate Chris Lallo (lalloct@miamioh.edu), and are used to control the VGA output of the FPGA and allows it to post to a connected monitor. They reduce the resolution of the monitors from 640x480 to 320x240 or 160x120 based on designers choice by making each pixel a block of either 2x2 pixels or 4x4 pixels accordingly (referred to as points from here-on)
 
 ### Board Module (board.v):
 This module is used to get the X and Y positions needed to make up the grid that the pieces are "dropped" into, and uses a finite state machine with four states to do so. It starts in the START state, and waits for a reset switch to be triggered before starting to draw the board in order to prevent posting before the user is ready. It then moves on to the OUTLINE state which, as it's name suggests, creates the outline for the grid. It does this by drawing the outline of the grid by drawing a 70 point by 70 point square starting at the point (35, 15). After finishing the outline, it moves on to the VERT state which renders six vertical lines, spaced apart by 10 points each, dividing the seven columns. Then the horizontal lines are created within the HORI state using similar methods to the VERT state to make the same spacing for the six rows plus the selection row. Once the grid has been completed, the 'done' signal will be set to one indicating the completion.
 
 ### Piece Positioning Module (piece_pos.v):
-This module implements another finite state machine with 51 states. A START state, seven P_0_x states for each of the columns, seven P_1_x states for each of the columns,  seven P_2_x states for each of the columns,  seven P_3_x states for each of the columns,  seven P_4_x states for each of the columns,  seven P_5_x states for each of the columns, seven P_6_x states for each of the columns, with 'x' being a number between 1 and 7 representing the column, and a WAIT state. This FSM is used to control the position of the pieces.
+This module implements another finite state machine with 51 states. A START state, seven P_0_x states for each of the columns, seven P_1_x states for each of the columns,  seven P_2_x states for each of the columns,  seven P_3_x states for each of the columns,  seven P_4_x states for each of the columns,  seven P_5_x states for each of the columns, seven P_6_x states for each of the columns, with 'x' being a number between 1 and 7 representing the column, and a WAIT state. This FSM is used to control the position of the pieces. infrastructure for the win conditions has been set up in this module as well.
 
 ### Screen Clearing Module (clear.v):
 This module is simply used to clear the screen and make it black while the reset switch is low. It does this by setting every pixel in one row to be black, then proceeds to the next row and does the same, making it's way all the way down the screen.
