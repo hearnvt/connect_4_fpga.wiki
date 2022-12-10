@@ -9,6 +9,11 @@ For this project, we used nine different modules, four to control the VGA and gr
 
 ### Top-Level Module (connect_4.v):
 This module is where all of the previous logic modules are instantiated and used. It uses a FSM with four states: START, BOARD, COLUMN, and CLEAR. The START state ensures that nothing happens before the reset switch is set to 1. The BOARD state sets the point on the screen's X position and Y position to the indicated values indicated by the board.v module to the indicated colour. The COLUMN state does the same thing as the BOARD state, but gets the X position, Y position, and colour from piece_pos.v instead so that it renders the position of each of the pieces. The CLEAR state removes any points that are not permanent, which allows for the piece to be moved side to side and appear above each of the columns before the user selects which one they want to drop their piece into.
+**inputs**
+* clk: assigned to the onboard clock
+* rst: mapped to a switch on the board, used to reset the program
+* [1:0]direction: assigned to two buttons, 2'b10 represents moving left and 2'b01 represents moving right
+* down: assigned to another button, used to select the column
 
 ### VGA Modules (vga_adapter.v, vga_address_translator.v, vga_controller.v, vga_pll.v):
 These modules were obtained from "Chris", and are used to control the VGA output of the FPGA and allows it to post to a connected monitor. They reduce the resolution of the monitors from 640x480 to 320x240 or 160x120 based on designers choice by making each pixel a block of either 2x2 pixels or 4x4 pixels accordingly (referred to as points from here-on)
